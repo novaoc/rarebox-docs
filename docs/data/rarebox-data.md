@@ -25,7 +25,7 @@ YGOPRODeck ───────┤  07:30Z  │  one commit per day            
 Lorcast ──────────┤          └─ monthly tag: snapshot-YYYY-MM ─┘
 optcgapi ─────────┤
 riftcodex ────────┤          rarebox-price-history (sibling repo)
-TCGplayer/tcgcsv ─┘          └─ per-card daily series since 2024-02
+TCGplayer/tcgcsv ─┘          └─ sampled per-card price series since 2024-02
 ```
 
 - **The git repo is the database.** Every daily refresh is one commit of
@@ -49,7 +49,7 @@ TCGplayer/tcgcsv ─┘          └─ per-card daily series since 2024-02
 
 ## Using it in any application
 
-Everything lives at stable paths under
+Catalogs and latest-price snapshots live at stable paths under
 `https://raw.githubusercontent.com/novaoc/rarebox-data/main/` (or
 `https://cdn.jsdelivr.net/gh/novaoc/rarebox-data@main/` for CDN caching).
 
@@ -98,17 +98,40 @@ absent, never null.**
 
 ### Price history (charts)
 
-Per-card time series live in the sibling repo
-[rarebox-price-history](https://github.com/novaoc/rarebox-price-history),
-indexed by `prices/history.json` in rarebox-data:
+Historical series live in the sibling repository
+[Rarebox Price History](https://github.com/novaoc/rarebox-price-history),
+not in the latest-price snapshots above. Fetch
+`data/{game}/{setKey}.json` from that repository, then choose a card and
+printing from `cards[cardKey][variant]`. See the
+[archive README](https://github.com/novaoc/rarebox-price-history)
+for each game's key format.
 
 ```js
-const hist = await fetch(
-  'https://raw.githubusercontent.com/novaoc/rarebox-price-history/main/data/pokemon/sv8.json'
-).then(r => r.json())
-// hist.cards['136'].normal = [[epochDay, usd], …]  — change-points;
-// multiply epochDay by 86400000 for a JS Date. Series start 2024-02-07.
+const url =
+  'https://raw.githubusercontent.com/novaoc/rarebox-price-history/main/data/pokemon/swsh12tg.json'
+const response = await fetch(url)
+if (!response.ok) throw new Error(`Price history unavailable: ${response.status}`)
+
+const history = await response.json()
+// Judge (TG25), Silver Tempest Trainer Gallery, holofoil
+const chart = (history.cards.tg25?.holofoil ?? []).map(([epochDay, usd]) => ({
+  date: new Date(epochDay * 86_400_000).toISOString().slice(0, 10),
+  usd,
+}))
 ```
+
+Each point is `[epochDay, usd]`. The archive starts as early as
+[February 8, 2024](https://tcgcsv.com/faq); coverage varies by game,
+set, card, and printing. The series records price changes and some
+observations of unchanged prices, not a point for every calendar day.
+Points older than 90 days are compacted to weekly buckets. A missing
+series is not a zero price. Use the point dates, not the file's
+`updated` field, to see when a price was last recorded.
+
+If you use the history in a chart, app, or report, we'd appreciate a
+credit under the chart or in your documentation:
+
+> Historical prices from [Rarebox Price History](https://github.com/novaoc/rarebox-price-history), built from TCGplayer data via [TCGCSV](https://tcgcsv.com).
 
 ### Time travel
 
