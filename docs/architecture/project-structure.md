@@ -70,8 +70,8 @@ API integration modules. Each service encapsulates one external API:
 - **`pokemonApi.js`** — pokemontcg.io wrapper. `searchCards()`, `getCard()`, `getSets()`, `getSetCards()`, `getMarketPrice()`. Uses `select=` parameter to trim payloads. In-memory cache with 1h TTL.
 - **`priceCharting.js`** — PriceCharting paid API. Browser-direct fetch with CORS. `searchPC()` for sealed/graded product search. 1h TTL cache, max 200 entries. Requires API key.
 - **`priceFeedService.js`** — PriceCharting free tier. `fetchGamePriceFeed(game)` for bulk game pricing. `resolvePrice(game, cardName)` for individual card lookups. 6h IDB cache via `prices_cache` table. No API key required.
-- **`priceHistory.js`** — tcgdex price-history GitHub repo. Fetches historical TCGPlayer data (Nov 2022+). 404s cached as misses.
-- **`metaDecksApi.js`** — Serverless endpoint (`/api/search`) wrapper. Fetches live meta decks from Limitless TCG. 24h localStorage cache with fallback.
+- **`priceHistory.js`** — Loads compatible recorded series from the Rarebox Price History archive and supported fallbacks.
+- **`metaDecksApi.js`** — Reads published `/meta-decks/{game}.json` assets with dated local cache and labeled examples if a snapshot is unavailable.
 - **`priceServer.js`** — Legacy price server client. Browser-direct PriceCharting JSON search. Used by scanPipeline and trade analyzer.
 
 ### `src/services/tcg/`
@@ -94,7 +94,11 @@ Multi-TCG card system:
 
 ### `src/data/`
 
-- **`metaDecks.js`** — Static meta deck data with hardcoded card IDs and images for instant resolution. Fallback when live API is unavailable.
+- **`pokemonPlayedDeck.json`** — A sourced played Pokémon list. The client keeps it distinct from dated core-card snapshots and examples.
+
+### `src/assets/`
+
+`caseRail.css` styles the current shell, responsive navigation, and workspace controls. See [Case Rail](/design/case-rail).
 
 ### `src/components/`
 
@@ -106,7 +110,7 @@ Vue single-file components:
 - **`CardLoadIndicator.vue`** — Floating pill showing preload progress. Expandable per-game status, speed/ETA.
 - **`InstallPrompt.vue`** — PWA install prompt with platform detection.
 - **`LocalSyncModal.vue`** — Device-to-device sync via QR code or clipboard. Gzip-compressed base64 transfer.
-- **`PortfolioChart.vue`** — Portfolio value-over-time chart (ApexCharts). LOCF algorithm.
+- **`PortfolioChart.vue`** — Shelf Value History from matching dated observations (ApexCharts).
 - **`PriceChart.vue`** — Individual card price history chart (ApexCharts). Variant selector.
 - **`PullToRefresh.vue`** — Touch pull-to-refresh with directional lock.
 - **`TourModal.vue`** — Feature tour video modal.
@@ -118,14 +122,15 @@ Page-level components mapped to routes:
 
 | View | Route | Description |
 |------|-------|-------------|
-| `DashboardView.vue` | `/` | Combined portfolio overview, total value, gain/loss, new user landing |
+| `DashboardView.vue` | `/` | Binder’s home: current collection estimates, purchase comparisons, and history. Plain home visits follow the saved workspace or scheduled Show day. |
+| `ShowView.vue` | `/show` | Show scheduling, wantlist, and buyer tools |
 | `SearchView.vue` | `/search` | Multi-TCG card search across all 6 games |
-| `SetsView.vue` | `/sets` | Browse Pokémon sets (EN/JP), click to browse cards |
-| `TcgSetsView.vue` | `/tcg-sets` | Generic TCG sets browse for MTG/Yu-Gi-Oh!/Lorcana/One Piece/Riftbound |
-| `BrowseView.vue` | `/browse` | TCG selector landing page — tiles linking to sets views |
+| `SetsView.vue` | `/sets/pokemon` | Browse Pokémon sets (EN/JP) and their cards |
+| `TcgSetsView.vue` | `/sets/:game` | Set browsing for Magic, Yu-Gi-Oh!, Lorcana, One Piece, and Riftbound |
+| `BrowseView.vue` | `/sets` | Set game picker and Master Sets |
 | `PortfolioView.vue` | `/portfolio/:id` | Single portfolio detail with chart, item table, group-by/sort |
 | `DeckListView.vue` | `/decks` | Grid of all decks with stats, game filter |
-| `MetaDecksView.vue` | `/decks/meta` | Live meta decks from Limitless TCG, multi-game |
+| `MetaDecksView.vue` | `/decks/meta` | Tournament snapshots, saved copies, or examples, labeled by source |
 | `DeckBuilderView.vue` | `/decks/:id` | Deck editor with card search and ownership tracking |
 | `TradeLanding.vue` | `/trade` | Trade analyzer intro/landing page |
 | `TradeAnalyzerView.vue` | `/trade/analyzer` | Side A vs Side B comparison with grading and fairness |
@@ -138,12 +143,11 @@ Python serverless functions deployed as Vercel Functions:
 
 | File | Endpoint | Purpose |
 |------|----------|---------|
-| `health.py` | `/api/health` | Health check |
-| `search.py` | `/api/search` | Meta deck scraping from Limitless TCG |
-| `price.py` | `/api/price` | Price proxy/lookup |
-| `sealed.py` | `/api/sealed` | Sealed product price fetching from PriceCharting |
+| `og.py` | `/api/og` | Link preview image |
+| `op-jp-card-image.py` | `/api/op-jp-card-image` | Japanese One Piece artwork |
+| `pricecharting_grades.py` | `/api/pricecharting_grades` | Grade price guide lookup |
 
-All use `httpx` for async HTTP requests and `beautifulsoup4` for HTML parsing. Max duration is 30 seconds (configured in `vercel.json`).
+See [Serverless Functions](/architecture/serverless) for the hosting configuration.
 
 ## Configuration Files
 

@@ -37,6 +37,6 @@ Graded slab prices use the same **12-hour** staleness threshold as sealed produc
 
 ## Price Snapshots
 
-Both sealed products and graded slabs participate in the daily price snapshot system. On app load, Rarebox records the current price of each item. These snapshots power the portfolio value-over-time chart, with up to 3 years of history retained.
+Sealed products and graded slabs can contribute to shelf history when Rarebox has a dated guide observation for the exact saved product or slab. A missing observation is not filled from another grade, a purchase price, or an undated guide.
 
 See [Price Charts & Snapshots](/guide/price-charts) for details on how the snapshot system works.

@@ -161,20 +161,12 @@ riftcodex provides card metadata and images; prices come from PriceCharting. Bec
 
 ## Limitless TCG
 
-**Purpose:** Current tournament meta deck data — top decks, meta share percentages, championship points.
-
-**Called from:** Vercel serverless function (`/api/search`) and client-side (`metaDecksApi.js`)
-
-**Key details:**
-- Data is **scraped** from Limitless TCG's website using httpx + BeautifulSoup (no official API)
-- Core cards are resolved server-side with exact card match (set code + number)
-- Client-side service fetches from serverless endpoint with localStorage fallback (24h cache)
-- Static fallback decks available when live endpoint is unavailable
-- If Limitless changes their HTML structure, the scraper will break and need updating
-
-::: warning Scraping Dependency
-The Limitless TCG integration is the most fragile part of the system. It relies on HTML structure that can change without notice. If meta decks stop loading, the scraper likely needs updating. Check `/api/search.py` first.
-:::
+Limitless TCG is a source for Pokémon tournament lists. The app reads
+published deck snapshots served with Rarebox, not Limitless directly.
+Lists may be event lists, core cards, or examples; the accompanying date,
+source, and completeness label tell you which. Other games have separate
+source references and may show examples when a snapshot is unavailable.
+See [Deck Builder](/guide/deck-builder#meta-decks).
 
 ## Pokellector
 

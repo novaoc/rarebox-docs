@@ -1,6 +1,6 @@
 # PWA & Offline
 
-Rarebox is a Progressive Web App (PWA) — it can be installed on your device, runs as a standalone app without browser chrome, and **works fully offline** once it has loaded.
+Rarebox is a Progressive Web App (PWA) — it can be installed on your device, runs as a standalone app without browser chrome, and lets you use saved shelves once the app shell has been cached.
 
 ## Android
 
@@ -29,23 +29,22 @@ PWA updates happen automatically in the background. When Rarebox deploys a new v
 
 ## Offline Support
 
-Rarebox works offline like a binder does — since v1.4.2, the entire app is available with zero connection after your first visit.
-
-Two layers make that work:
-
-1. **Your data was always on-device.** The card database, your shelves, decks, purchase history, and price snapshots live in IndexedDB in your browser — they never depended on a server.
-2. **The app itself is now on-device too.** A service worker precaches the app shell (every page, script, and style) on your first visit, so opening Rarebox and moving between Shelf, Search, Browse, Decks, and Trade needs no network at all. Card images are cached as you view them; tour videos and scanner indexes cache on first use.
+After the service worker has cached the app shell, you can open Rarebox and use
+your saved shelves offline. Shelves, decks, wantlists, saved shops, and other
+local records don’t require an account. Cached catalog results and images
+can still be available. Artwork that hasn’t loaded may appear as a named
+card sleeve instead of a broken image.
 
 ### What needs a connection
 
-Anything that is *live* by nature — and only that:
+- Refreshing prices or fetching history that isn’t already on the device.
+- Searching or browsing catalog data you haven’t downloaded.
+- Loading uncached images and the scanner’s resources when they aren’t already available.
+- Fetching new tournament deck snapshots, opening TinyURL booth links, or using a remote booth display over the relay.
 
-- Refreshing prices
-- Searching for cards in games you haven't downloaded
-- Importing current meta decks
-- Loading images for cards you've never viewed before
-
-When you're offline, a chip appears at the bottom of the app: *"Offline — your shelf still works. Live prices & new searches need a connection."* It clears itself the moment you're back online. Cards whose images aren't cached yet wear an **offline sleeve** — a patterned, pastel card back with a monogram sticker and the card's name, generated on the spot from the name itself (the same card always gets the same sleeve). An uncached shelf looks like a deliberate set of alternate-art card backs, not a grid of broken images.
+Back up your data before clearing browser storage. The app cache and the
+collection are separate: reinstalling the app shell is not a way to recover
+deleted shelves. See [Backup & Transfer](/guide/backup-and-transfer).
 
 ### Implementation notes
 

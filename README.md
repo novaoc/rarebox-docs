@@ -1,8 +1,8 @@
 # Rarebox Docs
 
-Documentation site for [Rarebox](https://rarebox.io) — the privacy-first multi-TCG portfolio tracker.
+Documentation for [Rarebox](https://rarebox.io), the privacy-first collection and card-show app.
 
-Covers the user guide, the **Tactile design system & branding guidelines** (`/design/tactile`), architecture, API integrations, and contributing docs. Updated for Rarebox v1.4.0 (the Tactile release).
+Covers Binder, Booth, Show day, Sets, Trade Analyzer, the current **Case Rail** design, data, and contributing. The Tactile guide remains available as a historical reference.
 
 **Live at [docs.rarebox.io](https://docs.rarebox.io)**
 
@@ -31,19 +31,19 @@ Output in `docs/.vitepress/dist/`.
 docs/
 ├── index.md                    # Landing page
 ├── guide/                      # User-facing documentation
-│   ├── overview.md             # What Rarebox does, tech stack, APIs
+│   ├── overview.md             # Binder, Booth, Show day, and privacy
 │   ├── getting-started.md      # First visit, adding cards, scanning, decks
-│   ├── portfolios.md           # Multi-TCG portfolios, grouping, sorting
+│   ├── portfolios.md           # Shelves, estimated values, purchase costs
 │   ├── sealed-and-graded.md    # Sealed products, graded slabs, pricing
 │   ├── deck-builder.md         # Multi-TCG decks, ownership, meta decks
-│   ├── price-charts.md         # Price history, LOCF, snapshots
+│   ├── price-charts.md         # Recorded prices and shelf history
 │   ├── backup-and-transfer.md  # Export, backup, QR/clipboard, Collectr import
 │   └── pwa.md                  # Installation, offline support
 ├── architecture/               # Developer documentation
 │   ├── project-structure.md    # Codebase layout, key files
 │   ├── data-flow.md            # Pinia → IDB, card preload, multi-TCG search
 │   ├── api-integrations.md     # All 9 external APIs documented
-│   ├── serverless.md           # Vercel Functions, meta deck scraping
+│   ├── serverless.md           # Vercel Functions and deck snapshots
 │   ├── snapshots.md            # Price snapshot system internals
 │   └── components.md           # All Vue components and patterns
 ├── contributing/               # Contributor guides

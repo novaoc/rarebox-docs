@@ -1,8 +1,11 @@
 # Tactile — Design System & Branding
 
-Tactile is Rarebox's design language, shipped with v1.4.0. This page is the
-source of truth for anyone styling new features: the concept, the tokens, the
-component rules, and the lines we don't cross.
+::: info Historical reference
+Rarebox now uses [Case Rail](/design/case-rail). The examples and navigation below describe Tactile, not the current interface.
+:::
+
+Tactile was Rarebox's design language beginning with v1.4.0. This page is the
+reference for that version’s concept, design tokens, and component rules.
 
 ## The concept
 

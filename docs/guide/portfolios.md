@@ -1,70 +1,25 @@
 # Shelves
 
-Rarebox organizes your collection into **shelves** — multiple named groups, each with a color and its own value chart. The dashboard combines all shelves into a single view showing total collection value, cost basis, and gain/loss.
+A shelf is a named group of singles, sealed products, and graded cards. Keep everything together or make separate shelves for different binders, games, or parts of your collection.
 
-::: tip Why "shelf"?
-Most trackers call these *shelves*, and that word carries the wrong energy — Rarebox is a tool for collectors and hobbyists, not fund managers. A shelf is what your cards actually live on: the binder shelf, the slab shelf, the "do not touch" shelf. Same data, friendlier vocabulary. (You'll still see `shelf` in code, URLs, and exports' internals — the rename is purely how the app speaks.)
-:::
+## Create or find a shelf
 
-## Creating a Shelf
+Open **+ Add → New shelf**, or use **My shelves** in the workspace menu to find an existing one. **Shelf** in Binder and **Stock** in Booth both open your local shelves. A shelf can hold items from more than one game. Open an item to review its exact printing and update quantities or purchase cost.
 
-Click the shelf dropdown in the header and select **New Shelf**. Give it a name and pick a color — the color appears in the dashboard charts so you can distinguish between shelves at a glance.
+## Read value and purchase cost
 
-## Shelf Items
+- **Estimated value** totals only holdings with a price. The priced-holdings count tells you how much of the shelf this covers. A holding marked **Not priced** is not counted as zero.
+- **You paid**, **Estimated now**, and **Up or down (estimated)** compare only holdings with both a recorded purchase amount and an estimate. This keeps unrecorded purchases from looking like profit. Leave unknown costs blank; use $0 only if the item was free. A percentage isn’t shown when there’s no positive cost to compare.
+- **Value History** compares the same holdings using today’s quantities on recorded dates. It may cover only part of the shelf. It’s not a record of what the shelf contained on each date or of past profit and loss. See [Price Charts & Snapshots](/guide/price-charts).
 
-Each item in a shelf tracks:
+Purchase costs are entered per copy; the comparison uses those costs and your saved quantities. Estimates are guides and may differ from the price a buyer pays.
 
-- **Card/product identity** — name, set, image, type (card / sealed / graded), game (pokemon / mtg / yugioh / lorcana / one-piece / riftbound)
-- **Cost basis** — what you paid
-- **Quantity** — how many you own
-- **Current market price** — fetched live from the appropriate API for the TCG
-- **Gain/loss** — absolute and percentage, calculated from cost basis vs. current price
+## Edit, move, or copy a link
 
-## Multi-TCG Shelves
+Select an item to edit it or move it to another shelf. Use search, sorting, and grouping to find items within a shelf. **Copy link** opens that shelf in the same browser; it doesn’t transmit or grant access to your collection. For a move to another device, use [backup or Local Sync](/guide/backup-and-transfer).
 
-A single shelf can contain items from any of the 6 supported TCGs. Each item tracks which game it belongs to via the `game` field. Price refresh fans out to the appropriate API based on the game:
+If your booth has **Keep a shelf in sync with this booth** enabled, listing from another shelf moves the selected holding to the booth’s own shelf without duplicating it. A confirmed sale or trade out reduces both the listing and the linked holding. If sync is off, booth listings are separate and sales don’t change your shelves. See [Card Booth](/guide/booth).
 
-- **Pokémon:** pokemontcg.io (TCGPlayer market prices)
-- **MTG:** PriceCharting (via priceFeedService)
-- **Yu-Gi-Oh!:** PriceCharting (via priceFeedService)
-- **Lorcana:** PriceCharting (via priceFeedService)
-- **One Piece:** PriceCharting (via priceFeedService)
-- **Riftbound:** PriceCharting (via priceFeedService)
+## Delete a shelf
 
-## Dashboard
-
-The dashboard view shows:
-
-- Total shelf value across all shelves
-- Total cost basis
-- Total gain/loss (absolute + percentage)
-- Shelf value-over-time chart (combined and per-shelf)
-- Individual shelf breakdowns
-- Quick actions (add card, import, browse sets)
-
-## Editing Items
-
-Click any item in the shelf table to edit quantity, cost basis, or to remove it. Changes persist immediately via debounced writes to IndexedDB.
-
-Since v1.5, the item detail opens as a **grab-handle bottom sheet** on phones (tap or swipe the handle down to dismiss) with the card art in a framed, slightly tilted mat. Quantity is a mechanical stepper and a graded slab's company + grade are physical key-caps — every press persists instantly, no Save button.
-
-**Shelves self-heal.** Price refresh fetches the full card, so items that were saved without a picture or set name (old imports, bulk paste) get their missing images and metadata backfilled automatically on the next refresh — stored values are never overwritten.
-
-## Grouping & Sorting
-
-The shelf view supports grouping items by:
-
-- **Game** — see all Pokémon cards together, all MTG cards together, etc.
-- **Set** — group by TCG set
-- **Type** — cards vs. sealed vs. graded
-- **Year** — group by purchase year
-
-Sorting options include name, value, date added, and cost basis.
-
-## Deleting a Shelf
-
-Deleting a shelf removes all its items, associated snapshots, and price history data. This action is irreversible — export or backup first if you want to keep the data.
-
-::: warning
-Deleted items are cleaned up from snapshots automatically. The stale data cleanup runs on shelf mutations to prevent orphaned snapshot entries from accumulating.
-:::
+Use the shelf’s actions to delete it. Back up or export it first if you want to keep the data.
