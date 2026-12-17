@@ -8,11 +8,15 @@ Open **+ Add → New shelf**, or use **My shelves** in the workspace menu to fin
 
 ## Read value and purchase cost
 
-- **Estimated value** totals only holdings with a price. The priced-holdings count tells you how much of the shelf this covers. A holding marked **Not priced** is not counted as zero.
-- **You paid**, **Estimated now**, and **Up or down (estimated)** compare only holdings with both a recorded purchase amount and an estimate. This keeps unrecorded purchases from looking like profit. Leave unknown costs blank; use $0 only if the item was free. A percentage isn’t shown when there’s no positive cost to compare.
-- **Value History** compares the same holdings using today’s quantities on recorded dates. It may cover only part of the shelf. It’s not a record of what the shelf contained on each date or of past profit and loss. See [Price Charts & Snapshots](/guide/price-charts).
+In Binder, choose **All shelves** to see your collection together, or choose a shelf to see just its holdings. The totals count quantities, so buying two copies adds two copies to value and cost.
 
-Purchase costs are entered per copy; the comparison uses those costs and your saved quantities. Estimates are guides and may differ from the price a buyer pays.
+- **Estimated value** totals holdings with a price estimate. A holding marked **Not priced** is left out rather than counted as zero. Check the priced-holdings count to see how much is covered.
+- **Recorded purchase cost** totals what you entered for every holding with a known cost, whether or not the holding has a price estimate. Enter the cost per copy. Leave unknown costs blank; enter $0 only when the item was free.
+- **Estimated gain or loss** subtracts the recorded purchase cost from the current estimate for the same holdings. Only holdings with both numbers count. A percentage isn’t shown when the comparable purchase cost isn’t positive. This is not a record of realized profit.
+
+For example, suppose you paid $20 for a card now estimated at $30 and $40 for a second card without an estimate. Recorded purchase cost is $60, estimated value is $30 for the one priced card, and estimated gain is $10 for that comparable card, not a $30 loss.
+
+Excel shelf exports use the same rules for value, recorded cost, and gain or loss, and leave unknown values blank. **Value History** also shows its own coverage: it compares the same holdings at each recorded date within the selected range, which may be only part of the shelf. See [Price Charts & Snapshots](/guide/price-charts).
 
 ## Edit, move, or copy a link
 

@@ -10,14 +10,25 @@ Rarebox uses the [public price archive](/data/rarebox-data#price-history-charts)
 
 ## A shelf’s value history
 
-The dashboard and each shelf can show a dated comparison of its **current holdings using current quantities**. The same group of holdings is used at each point. The chart may cover fewer holdings than the shelf contains if there isn’t enough shared history. Check the counts and dates on the chart before comparing it with your current value.
+**Value History** uses your current quantities for the same holdings at each point. Select a shelf or **All shelves** in Binder. Each time range is checked separately for holdings with shared dates, so switching ranges can change which holdings are included. The chart shows the holding count and the dates it covers. It’s not a record of what you owned on those dates or of your realized profit or loss.
 
-A point needs a compatible, dated observation for every holding it represents. The line connects recorded dates; it doesn’t insert daily prices, carry the most recent price forward, or treat missing prices as zero. Conflicting observations for the same holding and date aren’t used. One comparable record is shown as an observation, not a trend. If there’s no compatible record, there’s no line to draw.
+**7D** means the seven UTC calendar dates ending today, not the seven days before the last price. The other recent ranges also end today. Choose **All** to see older observations. If there’s just one dated observation, Rarebox shows the amount and date without drawing a trend.
 
-Use the time filters to focus on a recent part of the recorded series, or choose **All**. Dated records are in UTC. Buying or selling changes your current holdings; this chart is not a past inventory, trade ledger, or performance calculation.
+### What the chart labels mean
+
+- **Recorded prices** uses compatible, dated guides for exact items. Each plotted point needs a recorded price for every holding represented in that line. Conflicting prices for the same holding on the same UTC day aren’t used.
+- **Saved shelf estimates** is a separate view Rarebox can use when older local snapshots provide a better comparison. Those estimates may include prices you paid, not just market guides. Rarebox doesn’t splice them into the recorded-price line or use them as evidence of a historical market price.
+
+In either view, the line connects only the dates with usable records. It doesn’t make up daily prices, carry a quote into a missing day, or count a missing price as zero.
+
+### Sealed products and graded slabs
+
+A sealed product can add dated USD guide history to a shelf when its exact product ID, game, and language match archived Rarebox sealed-index records. The archive was built from previously published snapshots. Not every product has a record on every date, and a record isn’t a completed sale or a live quote.
+
+There’s no new historical archive for graded slabs. An exact, dated grade-specific guide saved by Rarebox can still contribute recorded prices. The normal card's history isn’t used for a slab.
 
 ## Current value and local snapshots
 
-**Estimated value** uses the latest usable estimates, which can come from different dates. It need not equal the final chart point. The purchase comparison only uses holdings with both a price and a recorded cost.
+**Estimated value** uses the latest usable estimates, which can come from different dates and need not equal the final chart point. **Recorded purchase cost** includes holdings with a saved cost, even if they don’t have an estimate. **Estimated gain or loss** compares only holdings with both. See [how shelf totals work](/guide/portfolios#read-value-and-purchase-cost).
 
-Rarebox can save dated price observations locally. For example, a sealed product or graded slab may contribute history from a guide observation recorded on this device. Opening the app on a quiet day doesn’t create a new market price, and a snapshot without an exact compatible quote isn't enough to make a chart point. See the [snapshot internals](/architecture/snapshots).
+Rarebox can save dated observations and shelf estimates locally. Opening the app doesn’t create a new market quote. See the [snapshot internals](/architecture/snapshots).
