@@ -109,7 +109,7 @@ Rarebox pulls data from several external APIs. Each has different characteristic
 - Set ordering hardcoded to match release order
 - API response can return `{ data: [...] }` or bare array — handler checks both
 - Results cached in memory for 1 hour
-- English prices come from TCGplayer (`op-prices.json`, daily CI); Japanese sets use a pre-built static index plus PriceCharting prices (`op-jp-prices.json`, ~3,200 base+parallel keys refreshed on a rotating daily shard — TCGplayer has no Japanese One Piece category)
+- English market quotes use the dated `op-prices.json` asset for the exact printing. The Japanese catalog uses a separate static index. Where available, `op-jp-prices.json` can provide a dated reference guide for browsing; it is not a live Japanese quote or a substitute for an English market price. An unavailable reading is left blank.
 
 ## riftcodex.com
 

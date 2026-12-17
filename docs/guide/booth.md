@@ -80,6 +80,8 @@ cards the table across the aisle wants to trade for. (Shares are still
 fully self-contained and serverless; re-sharing a scanned booth keeps its
 original wantlist, never yours.)
 
+<span id="table-mode-run-the-booth-live"></span>
+
 ## Table mode — run the booth live
 
 Five deals back-to-back and the list is already out of date — that's the
