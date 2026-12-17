@@ -2,13 +2,13 @@
 
 Selling at a card show, a store table, or out of a binder? The Booth turns your
 table into something buyers can browse from their phone — before they even
-reach you.
+reach you. Pick **Booth · Vendor** from the welcome screen or switch in the workspace menu. **My booths & shops** opens the same view from Binder.
 
 ## How it works
 
 1. **Build your booth** — Booth → New booth. Pull cards and sealed products
-   straight from your shelves; each listing starts at its tracked market price
-   and the asking price is yours to change. Add a venue, a date, and a note
+   from your shelves or search the catalog. Set your own asking prices; a price
+   guide, when available, is a starting point. Add a venue, a date, and a note
    ("trades welcome", "prices firm").
 2. **Share it** — as a **link** (socials, group chats) or a **QR** (print it,
    tape it to the table). Small booths fit in a single QR that any phone
@@ -16,7 +16,7 @@ reach you.
    multi-frame code, scanned from inside Rarebox (Booth → Scan a booth).
    Need something tweet-sized? **Shorten for socials** turns the full link
    into a TinyURL — see the privacy note below.
-   For printing or posting, **Download as picture** builds a Tactile-branded
+   For printing or posting, **Download as picture** builds a Rarebox
    QR poster (booth name, venue, table total, scannable code) ready for
    socials or a table stand.
 3. **Buyers browse** — opening the link shows your booth read-only: every
@@ -28,17 +28,27 @@ Update your booth any time; share again and the new link/QR carries the
 updated listings. Old links keep showing what they carried when shared —
 every share also stamps **when** it was made, so buyers see "snapshot 2h ago"
 and get a nudge to re-scan at the table when a link has gone stale. For a
-share that never goes stale, see [Table mode](#table-mode-run-the-booth-live)
+code that updates as your inventory changes, see [Table mode](#table-mode-run-the-booth-live)
 and its live QR.
+
+## Keep Booth and a shelf in sync
+
+Before adding listings, choose whether to enable **Keep a shelf in sync with
+this booth**. With sync on, picking **From shelf** moves the selected holdings
+to the dedicated booth shelf without making a second owned copy. A sale or
+outgoing trade reduces the listing and its linked holding. New purchases and
+incoming trades can go onto that same shelf.
+
+Delisting a holding you moved from another shelf sends it back; it doesn’t log
+a sale. With sync off, listings are standalone and sales do not change your
+collection. The setting can’t be changed while that booth has listings.
 
 ## Sealed products are real listings
 
 Booster boxes, ETBs, decks, tins — sealed has no industry-standard
-identifier, so the same box goes by a dozen names. Rarebox ships a daily
-index of **8,500+ sealed products across all six games** (plus Japanese
-Pokémon), keyed by TCGplayer's canonical product ids. List a box from the
-search and it carries that id, which means wantlists and booth scans match
-it **exactly** — "Booster Bundle (LGS)" vs "booster bundle" never matters.
+identifier, so the same box goes by a dozen names. Rarebox can look up sealed products with stable catalog IDs. When
+both the wanted item and the listing have the same exact product ID, the
+name a seller enters doesn’t change the match.
 
 ## ISO wantlist — scan a table, know instantly
 
@@ -47,14 +57,13 @@ and $1–50 cards aren't practical to spread on a table. The wantlist fixes
 the "is anything I need here?" problem without anyone pawing through
 binders:
 
-- **Build your list** under Booth → My wantlist: search any card or sealed
+- **Build your list** under [Show day & wants](/guide/show-day) or Booth → My wantlist: search for a card or sealed
   product, set a quantity and an optional max price. Hunting a master set?
   The set gallery's **🎯 ISO the rest** button turns every card you're
   missing into wants in one tap.
 - **Scan any booth** (or open any booth link) and matches light up
   immediately — a 🎯 banner with the count, **ON YOUR LIST** stickers on the
-  matching listings, and a "show matches only" toggle. This works on the
-  seller's *entire* inventory, including what's in the case under the table.
+  matching listings, and a "show matches only" toggle. Matches use only the listings present in the shared booth.
 - **Saved shops show 🎯 badges** with how many of your wants each table has,
   so after a lap of the hall you know exactly where to go back to.
 
@@ -71,13 +80,16 @@ cards the table across the aisle wants to trade for. (Shares are still
 fully self-contained and serverless; re-sharing a scanned booth keeps its
 original wantlist, never yours.)
 
+<span id="table-mode-run-the-booth-live"></span>
+
 ## Table mode — run the booth live
 
 Five deals back-to-back and the list is already out of date — that's the
 moment Table mode (Booth → 🔥 Table) is built for. It's a full-screen,
 one-thumb view of your own booth:
 
-- **💵 Sold / 🔁 Trade** buttons on every row: quantity drops (the listing
+- **💵 Sold / 🔁 Trade** buttons on every row: record the actual amount paid or
+  the agreed trade terms. Quantity drops (the listing
   disappears at zero), with an **Undo** toast that reverses whole deals.
 - **Trades record both sides.** The Trade sheet asks what came in: search
   any card or sealed product, set the agreed value, and tick "list it" to
@@ -147,8 +159,7 @@ Rarebox doesn't host anything, so there is nothing to upload a booth *to* —
 and that's the feature. The entire booth travels **inside the share artifact
 itself**: the URL fragment (`/booth#b=…`) carries the compressed booth data,
 and browsers never send fragments to any server. The QR encodes the same
-bytes. Seller to buyer, device to device, nobody in between. The wantlist
-and day journal live on your device too — and ride along in backups and
+bytes. Seller to buyer, device to device, nobody in between. Your own wantlist and day journal live on your device — and ride along in backups and
 device transfers like everything else.
 
 Practical sizes: listings compress to roughly 25–60 bytes each. Up to ~60–100

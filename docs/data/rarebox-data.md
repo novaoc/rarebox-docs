@@ -10,8 +10,9 @@ CORS-open, free forever.
 Lorcana, One Piece (EN + JP), and Riftbound — including cards the primary
 catalogs don't have: TCGplayer-only English promo sets (the `x-` sets: ME
 Black Star Promos, McDonald's 2023/24, Prize Pack Series, …) and 6,450
-Japanese secret rares missing from the tcgdex API. Per-card **price history
-reaches back to February 2024**.
+Japanese secret rares missing from the tcgdex API. Price coverage is
+separate from catalog coverage: Japanese One Piece entries do not imply
+a live price feed. Some historical series reach back to **February 2024**.
 
 ## Architecture
 
@@ -147,7 +148,9 @@ data — useful for backtesting, audits, or "what did this card cost in March":
 Each price file carries a `stamp`; `STATUS.json` at the repo root reports
 per-pipeline counts and last-success times. Refresh lands daily around
 07:30 UTC. Consumers should cache responses (files change at most once a
-day) — raw.githubusercontent rate-limits anonymous hot-looping.
+day) — raw.githubusercontent rate-limits anonymous hot-looping. Check the
+pipeline status and the file’s own timestamp rather than assuming every
+game and language refreshed with the latest run.
 
 ## How Rarebox uses it
 

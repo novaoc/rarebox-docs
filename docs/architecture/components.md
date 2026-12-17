@@ -34,7 +34,7 @@ The app uses Vue Router's `<RouterView>` with `v-slot` to animate route transiti
 
 | Component | Path | Purpose |
 |-----------|------|---------|
-| `App.vue` | `src/App.vue` | Root component. Initializes store, renders the top bar (desktop nav) and bottom tab bar (mobile/foldable/tablet), tour replay info icon, and router view. Contains New Portfolio modal, background card preloader, and global error handler. |
+| `App.vue` | `src/App.vue` | Root component. Initializes stored data and renders the Case Rail header, workspace and add menus, theme toggle, and responsive route navigation. |
 | `InstallPrompt.vue` | `src/components/InstallPrompt.vue` | PWA install prompt. Detects platform (Android/iOS). Android shows native install button; iOS shows step-by-step guide modal. Auto-hides in standalone mode. |
 | `TourModal.vue` | `src/components/TourModal.vue` | Feature tour video modal. Plays mp4 on first visit, keyed by localStorage. Replayable via info icon in topbar. Full-width bottom sheet on mobile. |
 
@@ -42,7 +42,7 @@ The app uses Vue Router's `<RouterView>` with `v-slot` to animate route transiti
 
 | Component | Path | Purpose |
 |-----------|------|---------|
-| `CardDatabaseLoader.vue` | `src/components/CardDatabaseLoader.vue` | First-run TCG selection modal. Shows card counts per game, estimated sizes, and triggers background preload. Gates first use — user must select games before app is fully functional. |
+| `CardDatabaseLoader.vue` | `src/components/CardDatabaseLoader.vue` | First-run TCG selection modal. Shows card counts per game, estimated sizes, and triggers background preload. Lets the collector choose which games to prepare for offline use. |
 | `CardLoadIndicator.vue` | `src/components/CardLoadIndicator.vue` | Floating pill showing preload progress. Expandable per-game status, speed/time estimates, minimized by default. Shows cards/sec speed and ETA. |
 
 ### Portfolio Views
@@ -53,7 +53,7 @@ The app uses Vue Router's `<RouterView>` with `v-slot` to animate route transiti
 | `PortfolioView.vue` | `src/views/PortfolioView.vue` | Single portfolio detail. Item table with inline editing (name, purchase price, quantity). Portfolio chart. Item detail panel (bottom sheet on mobile). Group-by (game/set/type/year) and sort options. Price refresh per-portfolio. |
 | `AddItemModal.vue` | `src/components/AddItemModal.vue` | Modal for adding cards, sealed products, or graded slabs. Three-step flow: type selection → search → configure. Card search uses pokemontcg.io. Sealed/graded search uses PriceCharting. Bottom sheet on mobile. |
 | `BulkImportModal.vue` | `src/components/BulkImportModal.vue` | Paste a PTCGL/PTCGO deck list to bulk add cards. Parses card names, sets, quantities. Resolves against pokemontcg.io. Bottom sheet on mobile. |
-| `PortfolioChart.vue` | `src/components/PortfolioChart.vue` | Portfolio value-over-time chart using ApexCharts. LOCF algorithm across all items. 7D/1M/6M/1Y/3Y range selector. Chart header stacks vertically on mobile. |
+| `PortfolioChart.vue` | `src/components/PortfolioChart.vue` | Shelf Value History from matching dated observations. Shows coverage and recorded dates instead of filling missing values. |
 
 ### Search & Browse
 
@@ -71,14 +71,14 @@ The app uses Vue Router's `<RouterView>` with `v-slot` to animate route transiti
 |-----------|------|---------|
 | `DeckListView.vue` | `src/views/DeckListView.vue` | Grid of all decks with stats (needed/owned/cost/completion%). Game filter pills. Progress bar per deck. Create new deck modal. |
 | `DeckBuilderView.vue` | `src/views/DeckBuilderView.vue` | Two-panel deck editor. Left: card search (multiSearch). Right: deck card list with ownership badges (✓ Owned, partial, Need). Quantity +/− controls. Stats bar. Game selector for multi-TCG decks. |
-| `MetaDecksView.vue` | `src/views/MetaDecksView.vue` | Live meta decks from Limitless TCG. Multi-game tabs. Shows top competitive decks. One-click import. Expandable card list per deck. |
+| `MetaDecksView.vue` | `src/views/MetaDecksView.vue` | Multi-game tournament snapshots, saved copies, and labeled examples. Import copies the cards provided by that list. |
 
 ### Trade Analyzer
 
 | Component | Path | Purpose |
 |-----------|------|---------|
 | `TradeLanding.vue` | `src/views/TradeLanding.vue` | Trade analyzer intro/landing page. Hero, features, CTA to start analyzing trades. |
-| `TradeAnalyzerView.vue` | `src/views/TradeAnalyzerView.vue` | Side A vs Side B comparison. Camera scan + search per side. Grading support (PSA/BGS/CGC/SGC with grades 1–10). Fairness meter. Share analysis. Cost basis tracking. |
+| `TradeAnalyzerView.vue` | `src/views/TradeAnalyzerView.vue` | Side A vs Side B comparison. Camera scan + search per side. Grading support (PSA/BGS/CGC/SGC with grades 1–10). Cash per side, priced subtotals, and a difference only when both sides have comparable prices. |
 | `CameraViewfinder.vue` | `src/components/scanner/CameraViewfinder.vue` | Camera capture via getUserMedia. Rear camera preferred. Canvas frame capture. File upload fallback. Torch/flash toggle. Permission handling. |
 
 ### Settings & Utility

@@ -7,7 +7,7 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   cleanUrls: true,
   title: 'Rarebox Docs',
-  description: 'Documentation for Rarebox — the privacy-first multi-TCG portfolio tracker',
+  description: 'Documentation for Rarebox — the privacy-first collection and card-show app',
   
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
@@ -22,7 +22,7 @@ export default defineConfig({
 
     nav: [
       { text: 'Guide', link: '/guide/overview' },
-      { text: 'Design', link: '/design/tactile' },
+      { text: 'Design', link: '/design/case-rail' },
       { text: 'Data', link: '/data/rarebox-data' },
       { text: 'Architecture', link: '/architecture/project-structure' },
       { text: 'Contributing', link: '/contributing/setup' },
@@ -37,7 +37,10 @@ export default defineConfig({
           items: [
             { text: 'Overview', link: '/guide/overview' },
             { text: 'Getting Started', link: '/guide/getting-started' },
-            { text: 'Shelves', link: '/guide/portfolios' },
+            { text: 'Binder & Shelves', link: '/guide/portfolios' },
+            { text: 'Sets & Master Sets', link: '/guide/sets' },
+            { text: 'Show Day', link: '/guide/show-day' },
+            { text: 'Trade Analyzer', link: '/guide/trade' },
             { text: 'Sealed & Graded', link: '/guide/sealed-and-graded' },
             { text: 'Deck Builder', link: '/guide/deck-builder' },
             { text: 'Price Charts & Snapshots', link: '/guide/price-charts' },
@@ -51,7 +54,8 @@ export default defineConfig({
         {
           text: 'Design',
           items: [
-            { text: 'Tactile — Design System & Branding', link: '/design/tactile' },
+            { text: 'Case Rail (current)', link: '/design/case-rail' },
+            { text: 'Tactile (historical)', link: '/design/tactile' },
           ],
         },
       ],
